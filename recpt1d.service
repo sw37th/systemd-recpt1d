@@ -1,0 +1,18 @@
+[Unit]
+Description=Run recpt1 in HTTP daemon mode
+Documentation=https://github.com/stz2012/recpt1
+After=network.target
+
+[Service]
+EnvironmentFile=-/etc/default/recpt1d
+ExecStart=/usr/local/bin/recpt1 --sid hd --lnb 15 --b25 --http 1234
+KillSignal=SIGHUP
+RestartKillSignal=SIGHUP
+Type=exec
+KillMode=control-group
+Restart=on-failure
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+Alias=recpt1d.service
