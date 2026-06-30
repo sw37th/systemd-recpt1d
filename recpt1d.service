@@ -4,8 +4,15 @@ Documentation=https://github.com/stz2012/recpt1
 After=network.target
 
 [Service]
-EnvironmentFile=-/etc/default/recpt1d
-ExecStart=/usr/local/bin/recpt1 --sid hd --lnb 15 --b25 --http 1234
+###Environment values
+Environment="PORT=1234"
+Environment="SID=--sid"
+Environment="SID_VAL=hd"
+Environment="LNB=--lnb"
+Environment="LNB_VAL=15"
+Environment="B25=--b25"
+Environment="MISC="
+ExecStart=/usr/local/bin/recpt1 ${SID} ${SID_VAL} ${LNB} ${LNB_VAL} ${B25} --http ${PORT} ${OPT_MISC}
 KillSignal=SIGHUP
 RestartKillSignal=SIGHUP
 Type=exec
